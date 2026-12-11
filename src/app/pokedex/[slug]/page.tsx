@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import BotonCapturar from '@/componentes/BotonCapturar';
+
 
 export default async function PokemonDetalle({
   params,
@@ -24,6 +26,11 @@ export default async function PokemonDetalle({
       <p>Tipo: {pokemon.tipo}</p>
       <p>Región: {pokemon.region}</p>
       <p>{pokemon.descripcion}</p>
+
+      {/* Hoja interactiva en cliente dentro de una página de servidor */}
+      <BotonCapturar nombre={pokemon.nombre} />
+
+      <br /><br />
       <Link href="/pokedex">Volver</Link>
     </div>
   );
