@@ -36,9 +36,11 @@ export async function POST(request: Request) {
     );
   }
 
+  const maxNumero = Math.max(0, ...pokedexDB.map((p) => p.numero));
+
   const nuevo: Pokemon = {
     slug,
-    numero: pokedexDB.length + 1,
+    numero: maxNumero + 1,
     nombre: nombre.trim(),
     tipo: tipo.trim(),
     region: region.trim(),
