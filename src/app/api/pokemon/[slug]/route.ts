@@ -1,4 +1,3 @@
-// src/app/api/pokemon/[slug]/route.ts
 import { NextResponse } from 'next/server';
 import { pokedexDB } from '@/lib/pokedex';
 

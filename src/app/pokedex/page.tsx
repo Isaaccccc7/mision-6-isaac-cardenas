@@ -1,25 +1,16 @@
 // src/app/pokedex/page.tsx
 import Link from 'next/link';
 import FormularioPokemon from '@/componentes/Formulario';
-import { pokedexDB, type Pokemon } from '@/lib/pokedex';
+import { pokedexDB } from '@/lib/pokedex';
 
-export default async function PokedexPage() {
-  const res = await fetch('http://localhost:3000/api/pokemon', {
-    cache: 'no-store',
-  });
+export const dynamic = 'force-dynamic';
 
-  if (!res.ok) {
-    throw new Error('No se pudo cargar la Pokédex');
-  }
-
-  const lista: Pokemon[] = await res.json();
-
+export default function PokedexPage() {
   return (
     <div>
       <h1>Listado de Pokémon</h1>
-
       <ul>
-        {lista.map((p) => (
+        {pokedexDB.map((p) => (
           <li key={p.slug}>
             <Link href={`/pokedex/${p.slug}`}>
               #{p.numero} - {p.nombre} ({p.tipo})
@@ -27,9 +18,7 @@ export default async function PokedexPage() {
           </li>
         ))}
       </ul>
-
       <hr />
-      {/* Componente de cliente para añadir nuevos vía POST /api/pokemon */}
       <FormularioPokemon />
     </div>
   );

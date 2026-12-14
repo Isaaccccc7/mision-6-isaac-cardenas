@@ -6,21 +6,42 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  let body: unknown;
 
-  if (!body.nombre || !body.tipo || !body.region) {
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'JSON inválido' }, { status: 400 });
+  }
+
+  const { nombre, tipo, region } = (body ?? {}) as Record<string, unknown>;
+
+  if (
+    typeof nombre !== 'string' || !nombre.trim() ||
+    typeof tipo !== 'string' || !tipo.trim() ||
+    typeof region !== 'string' || !region.trim()
+  ) {
     return NextResponse.json(
-      { error: 'Nombre, tipo y región son obligatorios' },
+      { error: 'Nombre, tipo y región deben ser textos no vacíos' },
       { status: 400 }
     );
   }
 
+  const slug = nombre.toLowerCase().trim().replace(/\s+/g, '-');
+
+  if (pokedexDB.some((p) => p.slug === slug)) {
+    return NextResponse.json(
+      { error: 'Ese Pokémon ya existe en la Pokédex' },
+      { status: 409 }
+    );
+  }
+
   const nuevo: Pokemon = {
-    slug: body.nombre.toLowerCase().trim().replace(/\s+/g, '-'),
+    slug,
     numero: pokedexDB.length + 1,
-    nombre: body.nombre.trim(),
-    tipo: body.tipo.trim(),
-    region: body.region.trim(),
+    nombre: nombre.trim(),
+    tipo: tipo.trim(),
+    region: region.trim(),
     descripcion: 'Avistamiento registrado en la Pokédex.',
   };
 
