@@ -43,20 +43,29 @@ export default async function PokemonDetalle({
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">
-        {pokemon.nombre} <span className="text-gray-500">(#{pokemon.numero})</span>
-      </h1>
-      <p><strong>Tipo:</strong> {pokemon.tipo}</p>
-      <p><strong>Región:</strong> {pokemon.region}</p>
-      <p className="text-gray-700">{pokemon.descripcion}</p>
+    <div className="space-y-5">
+      <div className="flex items-baseline justify-between border-b pb-3">
+        <h1 className="text-3xl font-bold">{pokemon.nombre}</h1>
+        <span className="text-lg font-semibold text-gray-400">#{pokemon.numero}</span>
+      </div>
+
+      <div className="flex gap-2 text-sm">
+        <span className="rounded-full bg-red-100 px-3 py-1 font-medium text-red-700">
+          Tipo: {pokemon.tipo}
+        </span>
+        <span className="rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-700">
+          Región: {pokemon.region}
+        </span>
+      </div>
+
+      <p className="leading-relaxed text-gray-700">{pokemon.descripcion}</p>
 
       <div className="pt-2">
         <BotonCapturar nombre={pokemon.nombre} />
       </div>
 
-      <div className="pt-4">
-        <Link href="/pokedex" className="text-sm text-red-600 hover:underline">
+      <div className="border-t pt-4">
+        <Link href="/pokedex" className="text-sm font-medium text-red-600 hover:underline">
           ← Volver al listado
         </Link>
       </div>

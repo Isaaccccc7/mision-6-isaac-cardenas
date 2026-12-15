@@ -1,4 +1,4 @@
-
+// src/app/layout.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
@@ -11,12 +11,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-gray-50 text-gray-900">
-        <nav className="flex gap-4 bg-red-600 p-4 text-white font-semibold">
-          <Link href="/" className="hover:underline">Inicio</Link>
-          <Link href="/pokedex" className="hover:underline">Pokédex</Link>
+      <body className="min-h-screen bg-gray-100 text-gray-900">
+        <nav className="bg-red-600 px-6 py-4 text-white shadow">
+          <div className="mx-auto flex max-w-3xl items-center justify-between">
+            <Link href="/" className="text-lg font-bold">
+              Pokédex Lab
+            </Link>
+            <div className="flex gap-4 text-sm font-medium">
+              <Link href="/" className="hover:underline">Inicio</Link>
+              <Link href="/pokedex" className="hover:underline">Pokédex</Link>
+            </div>
+          </div>
         </nav>
-        <main className="mx-auto max-w-3xl p-8">{children}</main>
+        <main className="mx-auto max-w-3xl p-6">{children}</main>
       </body>
     </html>
   );
